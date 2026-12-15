@@ -1,0 +1,4 @@
+dist/
+Claude outputs/
+*.zip
+thumbnail.webp
