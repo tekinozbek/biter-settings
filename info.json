@@ -1,0 +1,12 @@
+{
+  "name": "biter-settings",
+  "version": "1.0.0",
+  "title": "Biter Settings",
+  "author": "Tekin Ozbek",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1"
+  ],
+  "description": "Change enemy settings (evolution, expansion, peaceful mode, enemy base generation) in an existing save from Settings > Mod settings > Map. The fields show the map's real values; changing one changes the map. Supports Nauvis and, with Space Age, Gleba.",
+  "homepage": "https://github.com/tekinozbek/biter-settings"
+}
