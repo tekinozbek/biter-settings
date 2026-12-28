@@ -1,0 +1,4 @@
+# Not shipped in the mod zip (git archive reads these)
+/AGENTS.md export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
