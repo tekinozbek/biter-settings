@@ -1,0 +1,9 @@
+{
+  "name": "biter-settings-test",
+  "version": "0.0.1",
+  "title": "Biter Settings test harness",
+  "author": "Tekin Ozbek",
+  "description": "Changes the settings the way a player would, and checks the map. Not for play.",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1", "biter-settings"]
+}

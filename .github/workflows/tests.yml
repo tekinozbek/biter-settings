@@ -1,0 +1,35 @@
+# Runs the tests in headless Factorio on every push, without and with Space Age.
+name: Tests
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # stops at the first error, in a pipe too
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        space_age: [0, 1]
+    steps:
+      - uses: actions/checkout@v7
+      # The newest stable version, the one that players have, checked against the published checksum.
+      - name: Get headless Factorio
+        run: |
+          version=$(curl -fsSL --retry 3 https://factorio.com/api/latest-releases | jq -r .stable.headless)
+          file=factorio-headless_linux_$version.tar.xz
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o "$file" "https://factorio.com/get-download/$version/headless/linux64"
+          curl -fsSL --retry 3 https://www.factorio.com/download/sha256sums/ | grep " $file$" | sha256sum -c -
+          tar xf "$file"
+      - run: bash tests/run.sh "$RUNNER_TEMP/factorio/bin/x64/factorio"
+        env:
+          SPACE_AGE: ${{ matrix.space_age }}
